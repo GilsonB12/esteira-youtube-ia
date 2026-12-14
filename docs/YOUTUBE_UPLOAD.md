@@ -58,17 +58,15 @@ No fim, o programa mostra o id, o link e o `privacyStatus` **que o servidor devo
 
 Se o envio cair no meio, rode **o mesmo comando** de novo. Ele continua de onde parou.
 
-### Exemplo: vlog 3 como "não listado"
-
-O arquivo `03_prontos\vlogs\vlog3_semana_do_desafio\vlog3_v2_descricao_youtube.txt` mistura títulos, descrição, capítulos e tags. O `--description-file` manda o arquivo inteiro para o YouTube, então ele precisa de um arquivo só com a descrição e os capítulos.
-
-Para isso existe `03_prontos\vlogs\vlog3_semana_do_desafio\vlog3_v2_descricao_so_texto.txt`, com as partes DESCRIÇÃO e CAPÍTULOS copiadas sem mudança. O título é a opção 1, passado em `--title`, e as tags vão em `--tags`.
+### Exemplo completo (privado, para conferir antes)
 
 ```
-python upload/youtube_upload.py upload --file 03_prontos\vlogs\vlog3_semana_do_desafio\vlog3_v2.mp4 --title "A SEMANA DO DESAFIO | Sebrae, entrevista técnica e treino pros 5 km" --description-file 03_prontos\vlogs\vlog3_semana_do_desafio\vlog3_v2_descricao_so_texto.txt --tags "vlog, rotina, corrida, treino intervalado, desafio 5km, empreendedorismo, startup, UPersonal, personal trainer, Sebrae, mestrado, entrevista técnica" --privacy unlisted
+python upload/youtube_upload.py upload --file meu_video.mp4 --title "Título do vídeo" --description-file descricao.txt --tags "tag um, tag dois" --thumbnail capa.jpg --synthetic --dry-run
 ```
 
-Coloque `--dry-run` no fim para só conferir. O vídeo tem uns 25 minutos, então o canal precisa poder enviar vídeos com mais de 15 minutos. O `whoami` mostra isso.
+Tire o `--dry-run` para enviar de verdade. O vídeo sobe como **privado**. Depois de conferir no YouTube Studio, você mesmo troca para público (ou use `--publish-at` para agendar). Se o vídeo tiver mais de 15 minutos, o canal precisa estar verificado por telefone (`whoami` mostra isso).
+
+O arquivo `descricao.txt` deve ter **só o texto da descrição** (e os capítulos, se houver). Tudo que estiver nele vai para o YouTube.
 
 ## Extra: `status`
 

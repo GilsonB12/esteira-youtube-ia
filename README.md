@@ -12,9 +12,9 @@ Peças que usamos para fazer documentários curtos de história de empresas e en
 | `motor/` | Lê um `roteiro.json`, a faixa de voz e as imagens e monta o vídeo com HyperFrames: gráficos, mapas, linhas do tempo e animações por código. | Usado em episódios reais. A cópia limpa só foi compilada, não foi renderizada de novo. |
 | `voz/` | `montar_voz.py` junta a narração por ato e alinha cada frase do roteiro com as palavras que o Whisper ouviu. | Usado em episódios reais. Não foi rodado de novo depois da limpeza. |
 | `scripts/` | `varredura_segredos.py`: procura chaves, e-mails e caminhos pessoais antes de cada commit. | Rodado antes de publicar. |
-| `docs/` | Manuais de cada parte, regras de roteiro e segurança. | |
+| `docs/` | `INTEGRACAO_YOUTUBE.md` (o que você precisa ter e fazer no Google/YouTube, passo a passo), `DIFICULDADES_E_SOLUCOES.md` (o que deu errado e como resolvemos), `YOUTUBE_UPLOAD.md` (todas as opções), `MOTOR_DE_VIDEO.md`, `REGRAS_DE_ROTEIRO.md` e `SEGURANCA.md`. | |
 
-**O que NÃO está aqui:** a geração da voz (veja o repositório da voz clonada com Qwen3, se existir na mesma conta), a pesquisa e a escrita dos roteiros (feitas em conversa com IA), as fotos geradas, os clipes e os arquivos do canal.
+**O que NÃO está aqui:** a geração da voz (veja o repositório [voz-clonada-qwen3](https://github.com/GilsonB12/voz-clonada-qwen3)), a pesquisa e a escrita dos roteiros (feitas em conversa com IA), as fotos geradas, os clipes e os arquivos do canal.
 
 ## Como funciona, em palavras simples
 1. Você escreve (ou gera com IA) um roteiro em JSON, cena por cena, com a fonte de cada fato.
@@ -33,7 +33,7 @@ Peças que usamos para fazer documentários curtos de história de empresas e en
 python upload/youtube_upload.py --help
 python scripts/varredura_segredos.py        # antes de qualquer commit seu
 ```
-O passo a passo do Google Cloud (criar o cliente OAuth do tipo "App para computador") está em `docs/YOUTUBE_UPLOAD.md`.
+**Comece por `docs/INTEGRACAO_YOUTUBE.md`**: ele explica como criar o projeto no Google Cloud, ligar a API, criar o cliente OAuth do tipo "App para computador", autorizar o seu canal e enviar o primeiro vídeo. Os erros que encontramos no caminho estão em `docs/DIFICULDADES_E_SOLUCOES.md`.
 
 ## Aviso
 Cada um é responsável pelo que publica: respeite os Termos de Serviço do YouTube, as regras de conteúdo sintético (marcar o vídeo como feito com IA quando for o caso), direitos autorais e a verdade dos fatos. O YouTube pode limitar a monetização de canais com conteúdo repetitivo ou produzido em massa. Confira as regras atuais da plataforma.
