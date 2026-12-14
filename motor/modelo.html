@@ -1,0 +1,34 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Do Topo ao Zero</title>
+<style>__CSS__</style>
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-fps="30" data-width="1920" data-height="1080">
+  <div class="ambiente"></div><div class="grade"></div>
+  __VIDEOS__
+  <main id="cenas"></main>
+  <header><div class="marca"><i></i> DO TOPO AO ZERO</div><div id="arquivo"></div></header>
+  <aside id="misterio" class="glass" hidden><span class="lock" aria-hidden="true"></span><b></b></aside>
+  <div id="legenda" class="glass"></div>
+  <footer><nav id="caps" aria-label="Capítulos"></nav><p id="cap-label"></p></footer>
+  <div id="flash"></div>
+  <svg class="filtros" width="0" height="0" aria-hidden="true">
+    <filter id="curva-vidro" x="-12%" y="-30%" width="124%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .045" numOctaves="1" seed="17" result="onda"/>
+      <feDisplacementMap in="SourceGraphic" in2="onda" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+</div>
+<script>
+const R = __DADOS__;
+__MAPA__
+__MOTION__
+</script>
+</body>
+</html>
